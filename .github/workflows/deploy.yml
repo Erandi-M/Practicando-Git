@@ -21,19 +21,7 @@ jobs:
 
     steps:
       - name: Descargar proyecto
-        uses: actions/checkout@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - name: Instalar dependencias
-        run: npm ci
-
-      - name: Construir proyecto
-        run: npm run build
+        uses: actions/checkout@v3
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
