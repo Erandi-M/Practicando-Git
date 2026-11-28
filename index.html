@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203d32">
+  <meta name="description" content="Git --t-a Diccionario: consulta rápida de comandos Git y GitHub.">
+  <title>git --t-a "Diccionario"</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Git --t-a Diccionario, inicio">
+      <span class="brand-mark">G</span>
+      <span class="brand-name">git <span class="brand-flag">--t-a diccionario</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a class="nav-link active" href="#inicio">Diccionario</a>
+      <div class="dropdown">
+        <button class="nav-link dropdown-toggle" id="categoriesToggle" aria-expanded="false" aria-controls="categoriesMenu">
+          Categorías <span class="chevron">⌄</span>
+        </button>
+        <div class="dropdown-menu" id="categoriesMenu" hidden></div>
+      </div>
+      <a class="nav-link" href="#acerca">Acerca de</a>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-kicker"><span class="pulse"></span> REFERENCIA RÁPIDA · GIT & GITHUB</div>
+      <h1>Diccionario de GIT<span class="hero-period">.</span></h1>
+      <p class="hero-copy">Comandos más utilizados y especiales seccionados por mua.</p>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Busca un comando o una acción…  ej. git fetch" aria-label="Buscar comandos">
+        <kbd>⌘ K</kbd>
+        <button class="clear-search" id="clearSearch" aria-label="Limpiar búsqueda" hidden>×</button>
+      </div>
+      <p class="search-hint">Busca por comando o palabra clave </p>
+    </section>
+
+    <section class="content-section" id="resultSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" id="sectionEyebrow">EXPLORA EL DICCIONARIO</p>
+          <h2 id="sectionTitle">Comandos por situación</h2>
+        </div>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="category-chips" id="categoryChips" aria-label="Filtrar por categoría"></div>
+      <div id="commandList" class="command-list" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <span class="empty-symbol">⌕</span>
+        <h3>No encontramos coincidencias</h3>
+        <p>Prueba con el nombre del comando o con otra palabra.</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="acerca">
+      <div class="about-symbol">--t-a</div>
+      <div>
+        <p class="eyebrow">TERESA | AXEEL </p>
+        <h2>Una consulta clara para;<br></h2>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>git<b>--t-a</b><div></div>DICCIONARIO</span>
+    <span>Hecho para consultar, .</span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
