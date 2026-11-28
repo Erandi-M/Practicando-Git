@@ -1,10 +1,9 @@
-name: Desplegar HTML en GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
-  # Se ejecuta cada vez que haces push a la rama main
   push:
-    branches: ["main"]
-  # Permite ejecutarlo manualmente desde la pestaña Actions
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -12,30 +11,46 @@ permissions:
   pages: write
   id-token: write
 
-# Evita que dos despliegues choquen si haces push muy rápido
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: pages
+  cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Construir proyecto
+        run: npm run build
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar archivos publicados
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    needs: build
+
     steps:
-      - name: Descargar el código del repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Subir archivos del sitio
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # '.' sube la raíz del proyecto. Cámbialo a './dist' o './public' si tu HTML está ahí
-          path: '.'
-
-      - name: Desplegar en GitHub Pages
+      - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
